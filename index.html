@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arda | Portföy</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@media(max-width:768px){
+    header {padding:70px 15px;}
+    header h1 {font-size:2.8em;}
+    header p {font-size:1em;}
+    nav {flex-direction:column; gap:15px; padding:12px 0;}
+    section {padding:40px 15px;}
+    .blog {flex-direction:column; align-items:center;}
+    .blog-card {width:90%; max-width:300px;}
+    .skill {margin-bottom:15px;}
+    .skill span {font-size:0.95em;}
+    .bar {height:12px;}
+    .terminal {font-size:0.85em; min-height:120px;}
+    #contact a {padding:10px 20px; margin:10px;}
+    #darkToggle {padding:8px 14px;}
+}
+
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Roboto', sans-serif;}
+body {overflow-x:hidden; color:#fff; background:#000; position:relative; transition:0.4s;}
+body.light {background:#f0f0f0; color:#111;}
+body.light header, body.light nav, body.light footer {background:rgba(255,255,255,0.25);}
+body.light a {color:#111; border-color:#00ffea;}
+body.light a:hover {background:#00ffea; color:#000;}
+body::before {
+    content:'';
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    background: url('https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
+    opacity:0.35; filter: brightness(0.45); z-index:-1; transition:0.5s;
+}
+header {width:100%; padding:100px 20px; text-align:center; background:rgba(0,0,0,0.45); backdrop-filter:blur(6px); border-radius:12px;}
+header h1 {font-size:3.8em; text-shadow:2px 2px 15px #00ffea; transition:0.3s;}
+header h1:hover {text-shadow:0 0 30px #00ffea, 0 0 50px #00ffea;}
+header p {font-size:1.3em; color:#ccc; margin-top:10px;}
+nav {display:flex; justify-content:center; gap:45px; padding:18px 0; background:rgba(0,0,0,0.25);}
+nav a {font-weight:700; position:relative; transition:0.3s; color:#fff;}
+nav a::after {content:''; position:absolute; width:0; height:3px; bottom:-5px; left:0; background:#00ffea; transition:width 0.3s;}
+nav a:hover::after {width:100%;}
+section {padding:70px 20px; max-width:950px; margin:auto;}
+h2 {font-size:3em; margin-bottom:30px; color:#00ffea; text-align:center; text-shadow:0 0 12px #00ffea;}
+#about p {font-size:1.15em; color:#ddd; line-height:1.7; text-align:center;}
+.skill {margin-bottom:20px;}
+.skill span {display:block; margin-bottom:6px;}
+.bar {background:#222; border-radius:10px; height:15px; overflow:hidden;}
+.bar div {background:#00ffea; height:100%; width:0; border-radius:10px; transition:1s;}
+.terminal {background:#111; color:#0ff; padding:20px; border-radius:8px; font-family:monospace; box-shadow:0 0 15px #0ff; margin-top:25px; min-height:150px;}
+.blog {display:flex; flex-wrap:wrap; justify-content:center; gap:20px;}
+.blog-card {background: rgba(0,0,0,0.6); border-radius:12px; padding:20px; width:250px; transition: transform 0.3s, box-shadow 0.3s; position:relative;}
+.blog-card:hover {transform: translateY(-8px); box-shadow:0 0 25px #00ffea, 0 0 48px #00ffea;}
+.blog-card .tooltip {visibility:hidden; background:#222; color:#0ff; text-align:center; border-radius:6px; padding:8px; position:absolute; bottom:110%; left:50%; transform:translateX(-50%); opacity:0; transition:opacity 0.3s; width:180px;}
+.blog-card:hover .tooltip {visibility:visible; opacity:1;}
+#contact {text-align:center;}
+#contact a {display:inline-block; margin:15px 18px; padding:14px 32px; border:2px solid #00ffea; border-radius:50px; transition:0.3s; font-weight:700;}
+#contact a i {margin-right:10px;}
+#contact a:hover {background:#00ffea; color:#000; transform:scale(1.13); box-shadow:0 0 25px #00ffea, 0 0 48px #00ffea; animation:pulse 1s infinite alternate;}
+#darkToggle {position:fixed; top:15px; right:15px; padding:10px 18px; background:#00ffea; color:#000; border:none; border-radius:8px; cursor:pointer; font-weight:700; z-index:999; transition:0.3s;}
+#darkToggle:hover {transform:scale(1.1);}
+@keyframes pulse {0% {transform: scale(1.08);} 100% {transform: scale(1.15);}}
+footer {padding:25px; text-align:center; background:rgba(0,0,0,0.6); color:#ccc; font-size:0.9em;}
+.fadeIn {opacity:0; animation:fadeInAnim 1.2s forwards;}
+@keyframes fadeInAnim {0%{opacity:0; transform:translateY(25px);}100%{opacity:1; transform:translateY(0);}}
+@media(max-width:768px){section {padding:50px 15px;} nav {flex-direction:column; gap:18px;} .blog {flex-direction:column; align-items:center;}}
+</style>
+</head>
+<body>
+
+<button id="darkToggle">Light / Dark</button>
+
+<header class="fadeIn">
+    <h1>Arda</h1>
+    <p>Yazılım & Teknoloji Odaklı Profesyonel Portföy</p>
+</header>
+
+<nav class="fadeIn" style="animation-delay:0.3s;">
+    <a href="#about">Hakkımda</a>
+    <a href="#skills">Yetenekler</a>
+    <a href="#terminal">Terminal</a>
+    <a href="#blog">Notlar</a>
+    <a href="#contact">İletişim</a>
+</nav>
+
+<section id="about" class="fadeIn" style="animation-delay:0.6s;">
+    <h2>Hakkımda</h2>
+    <p>
+        Merhaba! Ben Arda. Yazılım ve teknoloji ile ilgileniyorum.  
+        Analitik düşünmeyi ve yaratıcı fikirler geliştirmeyi seviyorum.  
+        Boş zamanlarımda yeni şeyler öğrenip, öğrendiklerimi kısa notlar olarak paylaşıyorum.  
+        Takım çalışmasına katkı sağlamayı önemsiyorum.
+    </p>
+</section>
+
+<section id="skills" class="fadeIn" style="animation-delay:0.9s;">
+    <h2>Yeteneklerim</h2>
+    <div class="skill">
+        <span>Python</span>
+        <div class="bar"><div style="width:85%;"></div></div>
+    </div>
+    <div class="skill">
+        <span>HTML / CSS / JS</span>
+        <div class="bar"><div style="width:90%;"></div></div>
+    </div>
+    <div class="skill">
+        <span>Linux</span>
+        <div class="bar"><div style="width:75%;"></div></div>
+    </div>
+</section>
+
+<section id="terminal" class="fadeIn" style="animation-delay:1.2s;">
+    <h2>Mini Terminal</h2>
+    <pre class="terminal" id="terminalDisplay"></pre>
+</section>
+
+<section id="blog" class="fadeIn" style="animation-delay:1.5s;">
+    <h2>Notlar / Mini Blog</h2>
+    <div class="blog">
+        <div class="blog-card">
+            <h4>Python Öğreniyorum</h4>
+            <div class="tooltip">Yeni bir script yazdım, otomasyon için kullanıyorum.</div>
+        </div>
+        <div class="blog-card">
+            <h4>Web Tasarım</h4>
+            <div class="tooltip">HTML ve CSS ile interaktif sayfalar tasarlıyorum.</div>
+        </div>
+        <div class="blog-card">
+            <h4>Kodlama İpuçları</h4>
+            <div class="tooltip">Kısa ve pratik kod parçacıkları paylaşıyorum.</div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="fadeIn" style="animation-delay:1.8s;">
+    <h2>İletişim</h2>
+    <a href="mailto:ardam8793@gmail.com"><i class="fas fa-envelope"></i>E-posta</a>
+    <a href="https://github.com/Ardi11a" target="_blank"><i class="fab fa-github"></i>GitHub</a>
+    <a href="https://www.instagram.com/ard4cann" target="_blank"><i class="fab fa-instagram"></i>İnstagram</a>
+</section>
+
+<footer class="fadeIn" style="animation-delay:2s;">
+    &copy; 2026 Arda. Tüm hakları saklıdır.
+</footer>
+
+<script>
+// Scroll animasyon efektleri
+const faders = document.querySelectorAll('.fadeIn');
+const appearOptions = {threshold:0.2, rootMargin:"0px 0px -50px 0px"};
+const appearOnScroll = new IntersectionObserver(function(entries, observer){
+    entries.forEach(entry => {
+        if(!entry.isIntersecting) return;
+        entry.target.style.opacity = 1;
+        observer.unobserve(entry.target);
+    });
+}, appearOptions);
+faders.forEach(fader => appearOnScroll.observe(fader));
+
+// Dark / Light Mode Toggle
+const toggle = document.getElementById('darkToggle');
+toggle.addEventListener('click', () => document.body.classList.toggle('light'));
+
+// Terminal typewriter animasyonu
+const terminalLines = [
+    "$ python3 hello.py",
+    "Hello World! 👨‍💻",
+    "$ git status",
+    "On branch main",
+    "nothing to commit, working tree clean",
+    "$ ls",
+    "blog.html  index.html  style.css"
+];
+const terminalDisplay = document.getElementById("terminalDisplay");
+let currentLine = 0;
+let charIndex = 0;
+function typeLine() {
+    if(currentLine < terminalLines.length) {
+        const line = terminalLines[currentLine];
+        if(charIndex < line.length) {
+            terminalDisplay.innerHTML += line.charAt(charIndex);
+            charIndex++;
+            setTimeout(typeLine, 40);
+        } else {
+            terminalDisplay.innerHTML += "\n";
+            currentLine++;
+            charIndex = 0;
+            setTimeout(typeLine, 200);
+        }
+    }
+}
+window.addEventListener("load", typeLine);
+
+// Skill bar scroll animasyonu
+const skills = document.querySelectorAll('.bar div');
+window.addEventListener('scroll', () => {
+    skills.forEach(skill => {
+        const rect = skill.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 50){
+            skill.style.width = skill.style.width || skill.getAttribute('style');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
